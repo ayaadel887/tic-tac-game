@@ -1,20 +1,20 @@
 import { useState } from "react";
 import { intialGameBoard } from "../constant";
 
-export default function GameBoard() {
+export default function GameBoard({ onSelectSquire, activePlayerSymbol }) {
   const [gameBoard, setGameBoard] = useState(intialGameBoard);
 
-  // updated in  imutatable way
-  const handleGameBoardChange = (rowIndex, cellIndex) => {
+  const handelSelectSquire = (rowIndex, cellIndex) => () => {
     setGameBoard((prevGameBoard) => {
       const updatedBoard = [
         ...prevGameBoard.map((innerArray) => [...innerArray]),
       ];
 
-      updatedBoard[rowIndex][cellIndex] = "X";
+      updatedBoard[rowIndex][cellIndex] = activePlayerSymbol;
 
       return updatedBoard;
     });
+    onSelectSquire();
   };
 
   return (
@@ -25,8 +25,19 @@ export default function GameBoard() {
             {row.map((playerSymbol, cellIndex) => (
               <li key={cellIndex}>
                 <button
-                  onClick={() => handleGameBoardChange(rowIndex, cellIndex)}
+                  onClick={handelSelectSquire(
+                    rowIndex,
+                    cellIndex,
+                    playerSymbol,
+                  )}
                 >
+                  {/* <button
+                  onClick={handleGameBoardChange(
+                    rowIndex,
+                    cellIndex,
+                    playerSymbol,
+                  )}
+                > */}
                   {playerSymbol}
                 </button>
               </li>
